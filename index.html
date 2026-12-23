@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBloom - Student Planner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f3eb;
+    color: #514236;
+}
+
+header {
+    background: #fffaf2;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px #e5d8c7;
+}
+
+.logo {
+    color: #8b6849;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+header span {
+    color: #987b60;
+    font-size: 14px;
+}
+
+.hero {
+    margin: 30px auto;
+    width: 88%;
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ead9c4, #f5e9d8);
+}
+
+.hero h1 {
+    color: #745438;
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.hero p {
+    color: #806c59;
+    line-height: 1.6;
+}
+
+.container {
+    width: 88%;
+    margin: auto;
+}
+
+h2 {
+    color: #806044;
+    margin-bottom: 17px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fffaf2;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: 0 4px 12px #e8ddcf;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    color: #98704f;
+    margin-top: 10px;
+}
+
+.stat-card p {
+    color: #917c68;
+    font-size: 14px;
+}
+
+.section {
+    background: #fffaf2;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px #e8ddcf;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #d8c4ad;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: #514236;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #a58260;
+}
+
+.task-form, .timetable-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 160px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    background: #98704f;
+    color: white;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #75563e;
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-list li {
+    background: #f5ede2;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-list li.done .task-name {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.task-actions button {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #b66c61;
+}
+
+.progress-bg {
+    background: #e9dfd2;
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #98704f;
+    transition: width 0.3s;
+}
+
+.timetable-item {
+    padding: 13px;
+    background: #f5ede2;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.timer {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 55px;
+    color: #98704f;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quote {
+    background: #efe2d2;
+    border-left: 5px solid #98704f;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #eadbc9;
+    color: #745438;
+    margin-top: 35px;
+}
+
+@media(max-width:650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero, .container {
+        width: 93%;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌷 StudyBloom</div>
+    <span>My Study Space 🤎</span>
+</header>
+
+<section class="hero">
+    <h1>Hello, Student! ☕</h1>
+    <p>Welcome to your personal study space.</p>
+    <p>Organise your tasks, plan your timetable and achieve your goals!</p>
+</section>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <h2>My Dashboard ✨</h2>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h3 id="totalTasks">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h3 id="completedTasks">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Progress</p>
+            <h3 id="progressText">0%</h3>
+        </div>
+    </div>
+
+    <!-- Task manager -->
+    <section class="section">
+        <h2>📚 Daily Task Manager</h2>
+
+        <div class="task-form">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your study task...">
+
+            <button onclick="addTask()">+ Add Task</button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </section>
+
+    <!-- Timetable -->
+    <section class="section">
+        <h2>🗓️ My Study Timetable</h2>
+
+        <div class="timetable-form">
+            <input
+                type="text"
+                id="subjectInput"
+                placeholder="Enter subject">
+
+            <input
+                type="time"
+                id="timeInput">
+
+            <button onclick="addSchedule()">Add Schedule</button>
+        </div>
+
+        <div id="scheduleList"></div>
+    </section>
+
+    <!-- Focus timer -->
+    <section class="section timer">
+        <h2>⏳ Focus Timer</h2>
+
+        <p>Study for 25 minutes without distraction!</p>
+
+        <div class="timer-display" id="timerDisplay">
+            25:00
+        </div>
+
+        <div class="timer-buttons">
+            <button onclick="startTimer()">Start</button>
+            <button onclick="pauseTimer()">Pause</button>
+            <button onclick="resetTimer()">Reset</button>
+        </div>
+    </section>
+
+    <!-- Motivation -->
+    <section class="section">
+        <h2>🤎 Motivation Corner</h2>
+
+        <div class="quote">
+            <p id="quoteText">
+                "Small progress every day leads to big results."
+            </p>
+
+            <br>
+
+            <button onclick="newQuote()">New Motivation ✨</button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>Made with 🤎 by StudyBloom</p>
+    <p>Plan your day. Focus on your goals. Bloom every day! 🌷</p>
+</footer>
+
+<script>
+
+// Save and load information
+let tasks = JSON.parse(
+    localStorage.getItem("studyTasks") || "[]"
+);
+
+let schedules = JSON.parse(
+    localStorage.getItem("studySchedules") || "[]"
+);
+
+function saveData() {
+    localStorage.setItem("studyTasks", JSON.stringify(tasks));
+    localStorage.setItem("studySchedules", JSON.stringify(schedules));
+}
+
+// Add a new task
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const taskName = input.value.trim();
+
+    if (taskName === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        name: taskName,
+        completed: false
+    });
+
+    input.value = "";
+
+    saveData();
+    showTasks();
+}
+
+// Display tasks
+function showTasks() {
+    const list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        if (task.completed) {
+            li.classList.add("done");
+        }
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.name;
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const complete = document.createElement("button");
+        complete.textContent = task.completed ? "Undo" : "Done";
+        complete.onclick = () => toggleTask(index);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "delete-btn";
+        remove.onclick = () => deleteTask(index);
+
+        actions.append(complete, remove);
+        li.append(name, actions);
+        list.appendChild(li);
+    });
+
+    updateProgress();
+}
+
+// Mark task completed
+function toggleTask(index) {
+    tasks[index].completed = !tasks[index].completed;
+
+    saveData();
+    showTasks();
+}
+
+// Delete task
+function deleteTask(index) {
+    tasks.splice(index, 1);
+
+    saveData();
+    showTasks();
+}
+
+// Update progress
+function updateProgress() {
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("completedTasks").textContent = completed;
+    document.getElementById("progressText").textContent = percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+}
+
+// Add timetable entry
+function addSchedule() {
+    const subject = document.getElementById("subjectInput");
+    const time = document.getElementById("timeInput");
+
+    if (subject.value.trim() === "" || time.value === "") {
+        alert("Please enter both subject and time!");
+        return;
+    }
+
+    schedules.push({
+        subject: subject.value.trim(),
+        time: time.value
+    });
+
+    subject.value = "";
+    time.value = "";
+
+    saveData();
+    showSchedules();
+}
+
+// Display timetable
+function showSchedules() {
+    const list = document.getElementById("scheduleList");
+
+    list.innerHTML = "";
+
+    schedules.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "timetable-item";
+
+        const details = document.createElement("span");
+        details.textContent = item.time + " - " + item.subject;
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "delete-btn";
+
+        remove.onclick = () => {
+            schedules.splice(index, 1);
+            saveData();
+            showSchedules();
+        };
+
+        row.append(details, remove);
+        list.appendChild(row);
+    });
+}
+
+// Focus timer
+let remaining = 25 * 60;
+let timerInterval = null;
+
+function displayTimer() {
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function startTimer() {
+    if (timerInterval !== null) return;
+
+    if (remaining === 0) {
+        alert("Please reset the timer!");
+        return;
+    }
+
+    timerInterval = setInterval(() => {
+        remaining--;
+        displayTimer();
+
+        if (remaining <= 0) {
+            pauseTimer();
+            alert("Great job! You completed your focus session! 🎉");
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+    pauseTimer();
+    remaining = 25 * 60;
+    displayTimer();
+}
+
+// Motivation quotes
+const quotes = [
+    "Believe in yourself. You are capable of amazing things!",
+    "Small progress every day leads to big results.",
+    "Your future is created by what you do today.",
+    "Dream big, work hard and stay focused.",
+    "Don't stop until you are proud.",
+    "Every expert was once a beginner."
+];
+
+function newQuote() {
+    const randomIndex = Math.floor(
+        Math.random() * quotes.length
+    );
+
+    document.getElementById("quoteText").textContent =
+        '"' + quotes[randomIndex] + '"';
+}
+
+// Load saved information
+showTasks();
+showSchedules();
+displayTimer();
+
+</script>
+
+</body>
+</html>
